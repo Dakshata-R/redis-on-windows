@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Real-Time Notifications</title>
+</head>
+<body>
+  <h2>Real-Time Notifications</h2>
+  <ul id="notifications"></ul>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+
+    socket.on("notification", (msg) => {
+      const li = document.createElement("li");
+      li.textContent = msg;
+      document.getElementById("notifications").appendChild(li);
+    });
+  </script>
+</body>
+</html>
